@@ -9,6 +9,12 @@
   "theme_color": "#17251c",
   "icons": [
     {
+      "src": "https://images.unsplash.com/photo-1599058917212-d750089bc07b?auto=format&fit=crop&w=512&h=512&q=90",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
       "src": "./workout-art.svg",
       "sizes": "any",
       "type": "image/svg+xml",
