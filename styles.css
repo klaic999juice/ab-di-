@@ -22,6 +22,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid #618d36; outline-offs
 .brand-dot { color: #83b83f; margin-left: -9px; }
 .nav-links { display: flex; gap: 38px; color: #535b54; font-size: 13px; }
 .nav-links a:hover { color: #638f32; }
+.nav-links a.active { color: var(--ink); font-weight: 700; }
 .install-button { background: var(--ink); color: white; border: 0; border-radius: 30px; padding: 11px 17px; font-size: 12px; cursor: pointer; }
 .install-button[hidden] { display: none; }
 .header-actions { display: flex; align-items: center; gap: 8px; }
@@ -48,6 +49,56 @@ h1 em, h2 em { color: #709b3d; font: 600 1em var(--sans); letter-spacing: -.075e
 .hero-stamp { position: absolute; z-index: 1; right: 7%; top: 9%; width: 116px; height: 116px; padding: 18px; display: flex; flex-direction: column; justify-content: center; border-radius: 50%; background: var(--green); transform: rotate(9deg); }
 .hero-stamp span { font-size: 8px; letter-spacing: .16em; }.hero-stamp strong { margin: 4px 0; font: 800 19px/.94 var(--sans); letter-spacing: -.05em; }.hero-stamp small { font-size: 7px; letter-spacing: .1em; }
 .hero-bottom { position: absolute; bottom: 0; left: 0; width: 49%; padding: 0 7vw 20px; display: flex; justify-content: space-between; color: #778173; font-size: 8px; letter-spacing: .12em; }
+.home-links { padding: 38px 10.5% 90px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.home-link-card { min-height: 235px; padding: 27px; display: flex; flex-direction: column; align-items: flex-start; background: #edf0e7; transition: background .2s, transform .2s; }
+.home-link-card:hover { background: #e2ead8; transform: translateY(-3px); }
+.home-link-card .eyebrow { color: #6f9344; font-size: 9px; }
+.home-link-card h2 { margin-top: 20px; font-size: clamp(29px, 3vw, 40px); line-height: 1.04; letter-spacing: -.06em; }
+.home-link-arrow { margin-top: auto; color: #5e783f; font-size: 11px; font-weight: 700; }
+.page-hero { position: relative; min-height: 420px; padding: 72px 10.5% 64px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; overflow: hidden; background: #e9eee1; }
+.page-hero::after { position: absolute; right: 7%; bottom: -180px; width: 420px; height: 420px; border: 1px solid rgba(112,155,61,.19); border-radius: 50%; content: ''; box-shadow: 0 0 0 44px rgba(112,155,61,.035), 0 0 0 88px rgba(112,155,61,.03); }
+.page-hero .eyebrow, .page-hero h1, .page-hero > p:not(.eyebrow), .page-hero-meta { position: relative; z-index: 1; }
+.page-hero .eyebrow { color: #63853e; }
+.page-hero h1 { font-size: clamp(50px, 6vw, 76px); }
+.page-hero > p:not(.eyebrow) { max-width: 470px; margin: 20px 0 0; color: #59645a; font-size: 14px; line-height: 1.75; }
+.page-hero-meta { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 34px; color: #768271; font-size: 8px; font-weight: 700; letter-spacing: .14em; }
+.tracker-page { padding-top: 83px; padding-bottom: 75px; }
+.tracker-callout { padding: 62px 10.5%; display: flex; align-items: end; justify-content: space-between; background: #edf0e7; }
+.tracker-callout .eyebrow, .nutrition-bottom .eyebrow { color: #6f9344; }
+.tracker-callout h2, .nutrition-bottom h2 { font-size: clamp(38px, 4vw, 52px); }
+.text-link { padding-bottom: 7px; color: #5a7839; font-size: 12px; font-weight: 700; }
+.nutrition-page-hero { background: #e8eee1; }
+.nutrition-page-content { min-height: 650px; }
+.nutrition-bottom { padding: 78px 10.5%; background: #f0f1eb; }
+.nutrition-bottom h2 { margin-bottom: 20px; }
+.nutrition-bottom h2 em { color: #709b3d; }
+.approach-grid { padding: 88px 10.5%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.approach-card { min-height: 275px; padding: 26px; border: 1px solid var(--line); background: #fffefa; }
+.approach-card .food-number { color: #779648; font-weight: 700; }
+.approach-card h2 { margin: 27px 0 12px; font-size: clamp(25px, 2.8vw, 35px); letter-spacing: -.055em; }
+.approach-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.about-closing { padding-top: 85px; padding-bottom: 85px; }
+.signup-page { min-height: 660px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(440px, .84fr); background: #e9eee1; }
+.signup-backdrop { min-height: 660px; background-color: #26392d; background-image: linear-gradient(0deg, rgba(23,37,28,.26), transparent 55%), url('https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg,w_1200,c_limit/cloudinary-tools-uploads/uujzgpu3v1gknnuruyrt'), url('./workout-art.svg'); background-position: center, center, center; background-size: cover; }
+.signup-card { width: min(100%, 600px); align-self: center; justify-self: center; padding: 58px clamp(35px, 6vw, 82px); }
+.signup-card-heading .back-link { display: inline-block; margin-bottom: 42px; color: #6a7968; font-size: 11px; font-weight: 600; }
+.signup-card-heading .back-link:hover { color: #49712c; }
+.signup-card-heading .eyebrow { color: #719246; }
+.signup-card h1 { font-size: clamp(40px, 4vw, 55px); }
+.signup-card h1 em { color: #709b3d; }
+.signup-lede { max-width: 380px; margin: 16px 0 26px; color: #687167; font-size: 13px; line-height: 1.7; }
+.signup-form { display: grid; }
+.signup-form label { margin: 13px 0 7px; font-size: 11px; font-weight: 700; }
+.signup-form input { width: 100%; height: 48px; border: 1px solid #d6dcd0; border-radius: 3px; padding: 0 13px; background: white; color: var(--ink); font: 13px var(--sans); outline: none; }
+.signup-form input:focus { border-color: #87a95e; box-shadow: 0 0 0 3px rgba(183,238,101,.25); }
+.signup-submit { width: 100%; min-height: 49px; justify-content: space-between; margin-top: 20px; border: 0; cursor: pointer; }
+.signup-privacy { max-width: 390px; margin: 19px 0 0; color: #858c84; font-size: 10px; line-height: 1.65; }
+.signup-profile-panel { margin-top: 8px; }
+.signup-profile-panel .dialog-submit { width: 100%; }
+.signup-profile-panel .sign-out-button { margin-top: 10px; }
+.profile-edit-button { width: 100%; min-height: 42px; margin-top: 10px; border: 1px solid var(--line); border-radius: 3px; background: transparent; color: var(--ink); cursor: pointer; font: 600 11px var(--sans); }
+.profile-edit-button:hover { background: white; }
+.signup-card .signout-confirm { margin-top: 22px; background: #fffaf8; }
 .section { padding: 104px 10.5%; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 44px; }
 .section-heading h2, .nutrition-copy h2, .closing-section h2 { font-size: clamp(42px, 5vw, 64px); }
@@ -95,19 +146,6 @@ h1 em, h2 em { color: #709b3d; font: 600 1em var(--sans); letter-spacing: -.075e
 .closing-section h2 em { color: var(--green); }
 .closing-section .primary-button { margin-top: 27px; background: var(--green); color: var(--ink); }
 .closing-mark { position: absolute; right: 9%; top: -110px; color: rgba(183,238,101,.07); font: 800 490px/.9 var(--sans); }
-.account-dialog { position: relative; width: min(760px, calc(100% - 32px)); max-width: 760px; max-height: min(90vh, 760px); padding: 0; display: grid; grid-template-columns: .9fr 1.1fr; overflow: auto; border: 0; border-radius: 8px; background: var(--paper); color: var(--ink); box-shadow: 0 24px 80px rgba(23,37,28,.24); }
-.account-dialog::backdrop { background: rgba(23,37,28,.58); backdrop-filter: blur(4px); }
-.account-dialog h2 { font-size: 38px; line-height: 1; }
-.signup-visual { min-height: 500px; background-color: #26392d; background-image: linear-gradient(0deg, rgba(23,37,28,.25), transparent 60%), url('https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg,w_900,c_limit/cloudinary-tools-uploads/uujzgpu3v1gknnuruyrt'), url('./workout-art.svg'); background-position: center, center, center; background-size: cover; }
-.signup-content { align-self: center; padding: 44px 38px; }
-.signup-content .eyebrow { color: #779648; }
-.dialog-close { position: absolute; z-index: 1; right: 14px; top: 10px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(247,246,241,.92); color: #29372a; cursor: pointer; font-size: 24px; }
-.dialog-intro { margin: 15px 0 24px; color: var(--muted); font-size: 13px; line-height: 1.6; }
-.account-dialog form { display: grid; }
-.account-dialog label { margin: 12px 0 7px; font-size: 11px; font-weight: 700; }
-.account-dialog input { height: 46px; border: 1px solid var(--line); border-radius: 3px; padding: 0 12px; background: white; color: var(--ink); font: 13px var(--sans); outline: none; }
-.account-dialog input:focus { border-color: #87a95e; box-shadow: 0 0 0 3px rgba(183,238,101,.25); }
-.dialog-submit { justify-content: space-between; margin-top: 18px; border: 0; cursor: pointer; }
 .sign-out-button { width: 100%; margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 3px; background: white; color: var(--ink); cursor: pointer; font-size: 12px; }
 .profile-panel { padding-top: 4px; }
 .profile-identity { display: flex; align-items: center; gap: 14px; padding: 17px; border: 1px solid var(--line); border-radius: 5px; background: white; }
@@ -116,7 +154,6 @@ h1 em, h2 em { color: #709b3d; font: 600 1em var(--sans); letter-spacing: -.075e
 .profile-identity p { margin: 0; color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
 .profile-stat { margin: 15px 0 2px; padding: 15px 0; display: flex; align-items: baseline; gap: 9px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 11px; }
 .profile-stat-number { color: var(--ink); font-size: 24px; font-weight: 700; letter-spacing: -.05em; }
-.profile-panel .dialog-submit { width: 100%; }
 .sign-out-button { color: #8c4c42; font-weight: 600; }
 .sign-out-button:hover { background: #fff7f5; border-color: #dbb8b2; }
 .signout-confirm { padding: 18px; border: 1px solid #e8d8d4; border-radius: 5px; background: #fffaf8; }
@@ -128,7 +165,6 @@ h1 em, h2 em { color: #709b3d; font: 600 1em var(--sans); letter-spacing: -.075e
 .confirm-signout-button:hover { background: #733c34; }
 .profile-cancel { margin-top: 8px; border: 1px solid var(--line); background: transparent; color: var(--ink); }
 .profile-cancel:hover { background: white; }
-.dialog-note { margin: 16px 0 0; color: #858c84; font-size: 9px; line-height: 1.5; }
 .whatsapp-float { position: fixed; z-index: 20; right: 22px; bottom: 22px; display: inline-flex; min-height: 54px; align-items: center; gap: 10px; padding: 10px 17px 10px 13px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: #168d4d; box-shadow: 0 8px 26px rgba(13,50,31,.27); color: #fff; font-size: 12px; font-weight: 700; transition: background .18s ease, box-shadow .18s ease, transform .18s ease; }
 .whatsapp-float:hover { transform: translateY(-2px); background: #117a42; box-shadow: 0 12px 30px rgba(13,50,31,.34); }
 .whatsapp-float svg { width: 25px; height: 25px; flex: 0 0 auto; }
@@ -143,9 +179,16 @@ footer { min-height: 78px; padding: 18px 7.3%; display: flex; align-items: cente
   .workout-content { grid-template-columns: 1fr; gap: 18px; }.workout-summary { padding: 0 0 19px; border-right: 0; border-bottom: 1px solid var(--line); }.workout-meta { margin-top: 14px; }.progress-note { align-items: flex-start; }.progress-count { align-self: center; }
   .nutrition-section { grid-template-columns: 1fr; }.nutrition-photo { min-height: 310px; }.nutrition-copy { padding: 60px 8%; }
   .closing-section { padding: 75px 8%; }.closing-mark { right: -24%; top: 12px; font-size: 320px; }footer { gap: 12px; padding: 20px 6%; flex-wrap: wrap; }footer > span:nth-child(2) { order: 3; width: 100%; }
-  .account-dialog { grid-template-columns: 1fr; }.signup-visual { min-height: 190px; }.signup-content { padding: 30px 26px; }.account-dialog h2 { font-size: 34px; }
   .whatsapp-float { right: 14px; bottom: 14px; min-height: 48px; gap: 8px; padding: 9px 13px 9px 11px; font-size: 11px; }
   .whatsapp-float svg { width: 23px; height: 23px; }
+  .home-links { padding: 20px 7% 66px; grid-template-columns: 1fr; }.home-link-card { min-height: 190px; }
+  .page-hero { min-height: 365px; padding: 57px 7%; }.page-hero::after { right: -200px; width: 350px; height: 350px; }
+  .page-hero-meta { gap: 12px; font-size: 7px; }
+  .tracker-page { padding-top: 65px; }.tracker-callout { padding: 52px 7%; display: block; }.tracker-callout .text-link { display: inline-block; margin-top: 22px; }
+  .nutrition-page-content { grid-template-columns: 1fr; }.nutrition-page-content .nutrition-photo { min-height: 320px; }
+  .nutrition-bottom { padding: 60px 7%; }
+  .approach-grid { padding: 55px 7%; grid-template-columns: 1fr; }.approach-card { min-height: initial; }.approach-card h2 { margin-top: 17px; }
+  .signup-page { grid-template-columns: 1fr; }.signup-backdrop { min-height: 260px; background-position: center 38%; }.signup-card { width: 100%; padding: 42px 8% 55px; }.signup-card-heading .back-link { margin-bottom: 30px; }
 }
 @media (max-width: 420px) { .nav-links { gap: 11px; }.nav-links a { font-size: 10px; }.brand { font-size: 14px; gap: 6px; }.brand-dot { margin-left: -6px; }.install-button { padding: 9px 11px; font-size: 10px; }.progress-count { font-size: 9px; }.level-option { font-size: 10px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }

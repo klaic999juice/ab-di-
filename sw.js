@@ -1,5 +1,5 @@
-const CACHE_NAME = 'abodie-shell-v10';
-const APP_SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './workout-art.svg'];
+const CACHE_NAME = 'abodie-shell-v12';
+const APP_SHELL = ['./', './index.html', './workouts.html', './nutrition.html', './about.html', './signup.html', './styles.css', './app.js', './manifest.webmanifest', './icon.svg', './workout-art.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));

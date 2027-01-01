@@ -1,6 +1,6 @@
 # Abɔdiɛ
 
-Abɔdiɛ is a lightweight, installable home-workout site with bodyweight plans for beginner, intermediate and advanced levels, plus Ghana-inspired nutrition ideas. A floating WhatsApp link connects visitors with the Abɔdiɛ guidance group. A workout photograph is used in the landing page, signup panel, and PWA icon; the bundled athlete illustration is a local icon fallback.
+Abɔdiɛ is a lightweight, installable home-workout site with separate Home, Workouts/Tracker, Nutrition, About, and Sign-up/Profile pages. Workout plans cover beginner, intermediate and advanced levels, with Ghana-inspired nutrition ideas and a floating WhatsApp guidance link. The PWA icon is a capital A.
 
 ## Run locally
 
@@ -10,7 +10,7 @@ Serve this directory over HTTP (service workers do not work from `file://`):
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000`. The app can be installed from supported browsers and its core pages are cached for offline use. Cloudinary workout and nutrition photos are cached after they load once. A hosted deployment must use HTTPS for PWA installation and service workers.
+Open `http://localhost:8000`. The app can be installed from supported browsers and its pages are cached for offline use. Cloudinary photos are cached after they load once. A hosted deployment must use HTTPS for PWA installation and service workers.
 
 ## Sign up and progress
 

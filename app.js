@@ -19,35 +19,60 @@ const plans = {
   }
 };
 
-const workoutContent = document.querySelector('#workout-content');
-const levelButtons = [...document.querySelectorAll('.level-option')];
-const progressCount = document.querySelector('#progress-count');
-const accountButton = document.querySelector('#account-button');
-const accountLabel = document.querySelector('#account-label');
-const accountIcon = document.querySelector('.account-icon');
-const accountDialog = document.querySelector('#account-dialog');
-const accountForm = document.querySelector('#account-form');
-const profilePanel = document.querySelector('#profile-panel');
-const signoutConfirm = document.querySelector('#signout-confirm');
-const signOutButton = document.querySelector('#sign-out-button');
-const cancelProfileEditButton = document.querySelector('#cancel-profile-edit');
+const storage = {
+  get(key) {
+    try { return localStorage.getItem(key); } catch (error) {
+      console.error('Could not read saved Abɔdiɛ data:', error);
+      return null;
+    }
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, value); } catch (error) {
+      console.error('Could not save Abɔdiɛ data:', error);
+    }
+  },
+  remove(key) {
+    try { localStorage.removeItem(key); } catch (error) {
+      console.error('Could not remove saved Abɔdiɛ data:', error);
+    }
+  }
+};
 
 function getProfile() {
   try {
-    return JSON.parse(localStorage.getItem('abodie-profile')) || null;
+    return JSON.parse(storage.get('abodie-profile')) || null;
   } catch {
     return null;
   }
 }
 
+function getSessionKey(profile = getProfile()) {
+  return profile ? `abodie-sessions:${profile.email}` : 'abodie-sessions';
+}
+
 function getSessionCount() {
+  return Number(storage.get(getSessionKey()) || 0);
+}
+
+function updateHeaderAccount() {
+  const label = document.querySelector('#account-label');
+  const icon = document.querySelector('.account-icon');
   const profile = getProfile();
-  const key = profile ? `abodie-sessions:${profile.email}` : 'abodie-sessions';
-  return Number(localStorage.getItem(key) || 0);
+  if (label) label.textContent = profile ? profile.name.split(' ')[0] : 'Sign up';
+  if (icon) icon.textContent = profile ? profile.name.charAt(0).toUpperCase() : 'A';
+}
+
+function updateTrackerCount() {
+  const counter = document.querySelector('#progress-count');
+  if (!counter) return;
+  const count = getSessionCount();
+  counter.textContent = `${count} ${count === 1 ? 'session' : 'sessions'} done`;
 }
 
 function renderPlan(level) {
+  const workoutContent = document.querySelector('#workout-content');
   const plan = plans[level];
+  if (!workoutContent || !plan) return;
   workoutContent.innerHTML = `
     <div class="workout-summary">
       <span class="tag">${level.toUpperCase()} · FULL BODY</span>
@@ -59,125 +84,143 @@ function renderPlan(level) {
     <ol class="exercise-list">${plan.exercises.map(([exercise, reps], index) => `<li><span>0${index + 1}</span>${exercise}<strong>${reps}</strong></li>`).join('')}</ol>
   `;
   workoutContent.querySelector('.complete-button').addEventListener('click', () => {
-    const profile = getProfile();
-    const key = profile ? `abodie-sessions:${profile.email}` : 'abodie-sessions';
-    localStorage.setItem(key, String(getSessionCount() + 1));
-    updateProgress();
+    storage.set(getSessionKey(), String(getSessionCount() + 1));
+    updateTrackerCount();
   });
 }
 
-function updateProgress() {
-  const sessions = getSessionCount();
-  progressCount.textContent = `${sessions} ${sessions === 1 ? 'session' : 'sessions'} done`;
+function initWorkoutTracker() {
+  const levelButtons = [...document.querySelectorAll('.level-option')];
+  if (!levelButtons.length) return;
+  const savedLevel = storage.get('abodie-level');
+  const initialLevel = plans[savedLevel] ? savedLevel : 'beginner';
+  levelButtons.forEach((button) => {
+    const active = button.dataset.level === initialLevel;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+    button.addEventListener('click', () => {
+      levelButtons.forEach((item) => {
+        const selected = item === button;
+        item.classList.toggle('active', selected);
+        item.setAttribute('aria-pressed', String(selected));
+      });
+      storage.set('abodie-level', button.dataset.level);
+      renderPlan(button.dataset.level);
+    });
+  });
+  renderPlan(initialLevel);
+  updateTrackerCount();
 }
 
-function updateAccount() {
-  const profile = getProfile();
-  signoutConfirm.hidden = true;
-  cancelProfileEditButton.hidden = true;
-  if (profile) {
-    accountLabel.textContent = profile.name.split(' ')[0];
-    accountIcon.textContent = profile.name.charAt(0).toUpperCase();
-    document.querySelector('#account-title').textContent = 'Your profile';
-    document.querySelector('#account-intro').textContent = 'Your workout history, saved on this device.';
+function initProfilePage() {
+  const form = document.querySelector('#account-form');
+  if (!form) return;
+
+  const profilePanel = document.querySelector('#profile-panel');
+  const signoutConfirm = document.querySelector('#signout-confirm');
+  const cancelEditButton = document.querySelector('#cancel-profile-edit');
+  const profileNameInput = document.querySelector('#profile-name');
+  const profileEmailInput = document.querySelector('#profile-email');
+
+  function showForm(profile, isEditing = false) {
+    document.querySelector('#account-title').innerHTML = profile
+      ? 'Your <em>profile.</em>'
+      : 'Create your<br><em>profile.</em>';
+    document.querySelector('#account-intro').textContent = profile
+      ? 'Update your details. Your workout history stays linked to your profile.'
+      : 'Save your completed sessions on this device and keep your progress close.';
+    document.querySelector('#submit-label').textContent = profile ? 'Save changes' : 'Create my profile';
+    document.querySelector('#account-note').textContent = 'Your profile is stored only on this device. No password or cloud account is created.';
+    profileNameInput.value = profile?.name || '';
+    profileEmailInput.value = profile?.email || '';
+    form.hidden = false;
+    profilePanel.hidden = true;
+    signoutConfirm.hidden = true;
+    cancelEditButton.hidden = !isEditing;
+  }
+
+  function showProfile(profile = getProfile()) {
+    if (!profile) {
+      showForm(null);
+      return;
+    }
+    document.querySelector('#account-title').innerHTML = 'Your<br><em>profile.</em>';
+    document.querySelector('#account-intro').textContent = 'Your training details and progress, saved on this device.';
     document.querySelector('#profile-name-display').textContent = profile.name;
     document.querySelector('#profile-email-display').textContent = profile.email;
     document.querySelector('#profile-avatar').textContent = profile.name.charAt(0).toUpperCase();
-    document.querySelector('#profile-session-count').textContent = getSessionCount();
-    document.querySelector('#profile-session-label').textContent = `${getSessionCount() === 1 ? 'workout' : 'workouts'} completed`;
-    document.querySelector('#account-note').textContent = 'This profile is stored only on this device. Your email is not used to sign in anywhere else.';
+    const count = getSessionCount();
+    document.querySelector('#profile-session-count').textContent = count;
+    document.querySelector('#profile-session-label').textContent = `${count === 1 ? 'workout' : 'workouts'} completed`;
+    document.querySelector('#account-note').textContent = 'Your profile is local to this device. Your email is not used to sign in anywhere else.';
+    form.hidden = true;
     profilePanel.hidden = false;
-    accountForm.hidden = true;
-  } else {
-    accountLabel.textContent = 'Sign up';
-    accountIcon.textContent = 'A';
-    document.querySelector('#account-title').textContent = 'Create your profile';
-    document.querySelector('#account-intro').textContent = 'Sign up to keep your workout progress together on this device.';
-    document.querySelector('#submit-label').textContent = 'Create profile';
-    document.querySelector('#account-note').textContent = 'Your profile is stored only on this device. No password or cloud account is created.';
-    profilePanel.hidden = true;
-    accountForm.hidden = false;
+    signoutConfirm.hidden = true;
+    cancelEditButton.hidden = true;
   }
-  document.querySelector('#profile-name').value = profile?.name || '';
-  document.querySelector('#profile-email').value = profile?.email || '';
-  updateProgress();
+
+  document.querySelector('#edit-profile-button')?.addEventListener('click', () => {
+    showForm(getProfile(), true);
+    profileNameInput.focus();
+  });
+  cancelEditButton?.addEventListener('click', () => showProfile());
+  document.querySelector('#sign-out-button')?.addEventListener('click', () => {
+    profilePanel.hidden = true;
+    signoutConfirm.hidden = false;
+    document.querySelector('#account-title').innerHTML = 'Sign out?';
+    document.querySelector('#account-intro').textContent = 'You can create your profile again on this device whenever you’re ready.';
+    document.querySelector('#account-note').textContent = 'Signing out will not erase your saved workout progress.';
+  });
+  document.querySelector('#cancel-sign-out')?.addEventListener('click', () => showProfile());
+  document.querySelector('#confirm-sign-out')?.addEventListener('click', () => {
+    storage.remove('abodie-profile');
+    updateHeaderAccount();
+    showForm(null);
+    profileNameInput.focus();
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const previousProfile = getProfile();
+    const profile = {
+      name: profileNameInput.value.trim(),
+      email: profileEmailInput.value.trim().toLowerCase()
+    };
+    if (!profile.name || !profile.email) return;
+    if (previousProfile && previousProfile.email !== profile.email) {
+      const previousKey = getSessionKey(previousProfile);
+      const nextKey = getSessionKey(profile);
+      const movedCount = Number(storage.get(previousKey) || 0);
+      const targetCount = Number(storage.get(nextKey) || 0);
+      if (movedCount) storage.set(nextKey, String(movedCount + targetCount));
+      storage.remove(previousKey);
+    }
+    storage.set('abodie-profile', JSON.stringify(profile));
+    updateHeaderAccount();
+    showProfile(profile);
+  });
+
+  const profile = getProfile();
+  if (profile) showProfile(profile);
+  else showForm(null);
 }
 
-accountButton.addEventListener('click', () => {
-  updateAccount();
-  if (typeof accountDialog.showModal === 'function') accountDialog.showModal();
-  else accountDialog.setAttribute('open', '');
+document.querySelectorAll('.year').forEach((year) => {
+  year.textContent = new Date().getFullYear();
 });
-document.querySelector('#edit-profile-button').addEventListener('click', () => {
-  profilePanel.hidden = true;
-  accountForm.hidden = false;
-  cancelProfileEditButton.hidden = false;
-  document.querySelector('#account-intro').textContent = 'Update your profile details. Your workout history stays linked to this profile.';
-  document.querySelector('#submit-label').textContent = 'Save profile';
-  document.querySelector('#profile-name').focus();
-});
-cancelProfileEditButton.addEventListener('click', updateAccount);
-document.querySelector('#dialog-close').addEventListener('click', () => accountDialog.close());
-accountDialog.addEventListener('click', (event) => {
-  if (event.target === accountDialog) accountDialog.close();
-});
-accountForm.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const data = new FormData(accountForm);
-  const profile = {
-    name: String(data.get('name')).trim(),
-    email: String(data.get('email')).trim().toLowerCase()
-  };
-  if (!profile.name || !profile.email) return;
-  const previousProfile = getProfile();
-  if (previousProfile && previousProfile.email !== profile.email) {
-    const previousKey = `abodie-sessions:${previousProfile.email}`;
-    const nextKey = `abodie-sessions:${profile.email}`;
-    const previousSessions = Number(localStorage.getItem(previousKey) || 0);
-    const nextSessions = Number(localStorage.getItem(nextKey) || 0);
-    if (previousSessions) localStorage.setItem(nextKey, String(previousSessions + nextSessions));
-    localStorage.removeItem(previousKey);
-  }
-  localStorage.setItem('abodie-profile', JSON.stringify(profile));
-  updateAccount();
-});
-signOutButton.addEventListener('click', () => {
-  profilePanel.hidden = true;
-  signoutConfirm.hidden = false;
-  document.querySelector('#account-title').textContent = 'Sign out';
-  document.querySelector('#account-intro').textContent = 'You can sign back in on this device any time.';
-  document.querySelector('#account-note').textContent = 'Signing out will not erase your saved workouts.';
-});
-document.querySelector('#cancel-sign-out').addEventListener('click', updateAccount);
-document.querySelector('#confirm-sign-out').addEventListener('click', () => {
-  localStorage.removeItem('abodie-profile');
-  updateAccount();
-  document.querySelector('#profile-name').focus();
-});
-
-levelButtons.forEach((button) => {
-  button.addEventListener('click', () => {
-    levelButtons.forEach((item) => {
-      const active = item === button;
-      item.classList.toggle('active', active);
-      item.setAttribute('aria-pressed', String(active));
-    });
-    renderPlan(button.dataset.level);
-  });
-});
-
-document.querySelector('#year').textContent = new Date().getFullYear();
-renderPlan('beginner');
-updateAccount();
+updateHeaderAccount();
+initWorkoutTracker();
+initProfilePage();
 
 let installPrompt;
 const installButton = document.querySelector('#install-button');
 window.addEventListener('beforeinstallprompt', (event) => {
   event.preventDefault();
   installPrompt = event;
-  installButton.hidden = false;
+  if (installButton) installButton.hidden = false;
 });
-installButton.addEventListener('click', async () => {
+installButton?.addEventListener('click', async () => {
   if (!installPrompt) return;
   installPrompt.prompt();
   await installPrompt.userChoice;
@@ -185,7 +228,7 @@ installButton.addEventListener('click', async () => {
   installButton.hidden = true;
 });
 window.addEventListener('appinstalled', () => {
-  installButton.hidden = true;
+  if (installButton) installButton.hidden = true;
 });
 
 if ('serviceWorker' in navigator) {
