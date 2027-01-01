@@ -1,6 +1,6 @@
 # Abɔdiɛ
 
-Abɔdiɛ is a lightweight, installable home-workout site with bodyweight plans for beginner, intermediate and advanced levels, plus Ghana-inspired nutrition ideas. A workout photograph is used in the landing page, signup panel, and PWA icon; the bundled athlete illustration is a local icon fallback.
+Abɔdiɛ is a lightweight, installable home-workout site with bodyweight plans for beginner, intermediate and advanced levels, plus Ghana-inspired nutrition ideas. A floating WhatsApp link connects visitors with the Abɔdiɛ guidance group. A workout photograph is used in the landing page, signup panel, and PWA icon; the bundled athlete illustration is a local icon fallback.
 
 ## Run locally
 

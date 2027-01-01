@@ -15,6 +15,7 @@
 body { margin: 0; color: var(--ink); background: var(--paper); }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid #618d36; outline-offset: 3px; }
 .topbar { height: 76px; padding: 0 7.3%; display: flex; align-items: center; justify-content: space-between; background: var(--paper); }
 .brand { display: inline-flex; gap: 9px; align-items: center; font: 800 17px var(--sans); letter-spacing: .12em; }
 .brand-mark { width: 27px; height: 27px; display: grid; place-items: center; background: var(--green); border-radius: 50%; font: 800 14px var(--sans); letter-spacing: 0; }
@@ -128,6 +129,10 @@ h1 em, h2 em { color: #709b3d; font: 600 1em var(--sans); letter-spacing: -.075e
 .profile-cancel { margin-top: 8px; border: 1px solid var(--line); background: transparent; color: var(--ink); }
 .profile-cancel:hover { background: white; }
 .dialog-note { margin: 16px 0 0; color: #858c84; font-size: 9px; line-height: 1.5; }
+.whatsapp-float { position: fixed; z-index: 20; right: 22px; bottom: 22px; display: inline-flex; min-height: 54px; align-items: center; gap: 10px; padding: 10px 17px 10px 13px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; background: #168d4d; box-shadow: 0 8px 26px rgba(13,50,31,.27); color: #fff; font-size: 12px; font-weight: 700; transition: background .18s ease, box-shadow .18s ease, transform .18s ease; }
+.whatsapp-float:hover { transform: translateY(-2px); background: #117a42; box-shadow: 0 12px 30px rgba(13,50,31,.34); }
+.whatsapp-float svg { width: 25px; height: 25px; flex: 0 0 auto; }
+.whatsapp-arrow { margin-left: 2px; font-size: 16px; }
 footer { min-height: 78px; padding: 18px 7.3%; display: flex; align-items: center; justify-content: space-between; color: #788078; font-size: 10px; }
 .footer-brand { color: var(--ink); font-size: 13px; }.footer-brand .brand-mark { width: 23px; height: 23px; font-size: 11px; }
 
@@ -139,6 +144,8 @@ footer { min-height: 78px; padding: 18px 7.3%; display: flex; align-items: cente
   .nutrition-section { grid-template-columns: 1fr; }.nutrition-photo { min-height: 310px; }.nutrition-copy { padding: 60px 8%; }
   .closing-section { padding: 75px 8%; }.closing-mark { right: -24%; top: 12px; font-size: 320px; }footer { gap: 12px; padding: 20px 6%; flex-wrap: wrap; }footer > span:nth-child(2) { order: 3; width: 100%; }
   .account-dialog { grid-template-columns: 1fr; }.signup-visual { min-height: 190px; }.signup-content { padding: 30px 26px; }.account-dialog h2 { font-size: 34px; }
+  .whatsapp-float { right: 14px; bottom: 14px; min-height: 48px; gap: 8px; padding: 9px 13px 9px 11px; font-size: 11px; }
+  .whatsapp-float svg { width: 23px; height: 23px; }
 }
 @media (max-width: 420px) { .nav-links { gap: 11px; }.nav-links a { font-size: 10px; }.brand { font-size: 14px; gap: 6px; }.brand-dot { margin-left: -6px; }.install-button { padding: 9px 11px; font-size: 10px; }.progress-count { font-size: 9px; }.level-option { font-size: 10px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
