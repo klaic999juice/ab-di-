@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17251c">
+    <meta name="description" content="Choose a no-equipment bodyweight workout plan for your level and track completed sessions.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Workouts & tracker — Abɔdiɛ</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Abɔdiɛ home"><span class="brand-mark">A</span> Abɔdiɛ<span class="brand-dot">.</span></a>
+      <nav class="nav-links" aria-label="Main navigation"><a class="active" href="./workouts.html">Workouts</a><a href="./nutrition.html">Nutrition</a><a href="./about.html">Our approach</a></nav>
+      <div class="header-actions"><button class="install-button" id="install-button" hidden>Install app <span aria-hidden="true">↓</span></button><a class="account-button" href="./signup.html"><span class="account-icon" aria-hidden="true">A</span><span id="account-label">Sign up</span></a></div>
+    </header>
+    <main>
+      <section class="page-hero workouts-page-hero">
+        <p class="eyebrow"><span class="live-dot"></span> YOUR PLAN, YOUR PACE</p>
+        <h1>Start where<br><em>you are.</em></h1>
+        <p>Every level gets a proper challenge. No equipment needed—just a little space and a willingness to begin.</p>
+        <div class="page-hero-meta"><span>BODYWEIGHT ONLY</span><span>BEGINNER TO ADVANCED</span><span>MADE FOR HOME</span></div>
+      </section>
+      <section class="section workout-section tracker-page" id="workouts">
+        <div class="section-heading">
+          <div><p class="eyebrow">CHOOSE YOUR LEVEL</p><h2>Today’s session.</h2></div>
+          <p>Take your time. Prioritise good form<br>and rest whenever you need.</p>
+        </div>
+        <div class="level-picker" role="group" aria-label="Choose your fitness level">
+          <button class="level-option" data-level="beginner" aria-pressed="false"><span>01</span> Beginner <span class="level-arrow">↗</span></button>
+          <button class="level-option" data-level="intermediate" aria-pressed="false"><span>02</span> Intermediate <span class="level-arrow">↗</span></button>
+          <button class="level-option" data-level="advanced" aria-pressed="false"><span>03</span> Advanced <span class="level-arrow">↗</span></button>
+        </div>
+        <div class="workout-content" id="workout-content" aria-live="polite"></div>
+        <div class="progress-note"><span class="progress-icon">✳</span><p><strong>Progress, not perfection.</strong> Your completed sessions stay saved on this device.</p><span class="progress-count" id="progress-count">0 sessions done</span></div>
+      </section>
+      <section class="tracker-callout"><div><p class="eyebrow">KEEP YOUR MOMENTUM</p><h2>One session<br>at a time.</h2></div><a class="text-link" href="./signup.html">Create a profile to see your progress ↗</a></section>
+    </main>
+    <footer><a class="brand footer-brand" href="./"><span class="brand-mark">A</span> Abɔdiɛ<span class="brand-dot">.</span></a><span>Built with heart. Made to move anywhere.</span><span>© <span class="year"></span> Abɔdiɛ</span></footer>
+    <a class="whatsapp-float" href="https://chat.whatsapp.com/FxOsR07Epz37eZNvz0RuZB?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener noreferrer" aria-label="Join the Abɔdiɛ WhatsApp group for workout guidance"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2a12.3 12.3 0 0 0-10.55 18.6L3.8 28.8l7.2-1.88A12.3 12.3 0 1 0 16 3.2Zm0 22.35c-1.82 0-3.61-.49-5.17-1.41l-.37-.22-4.28 1.12 1.14-4.17-.24-.39A10.06 10.06 0 1 1 16 25.55Zm5.52-7.53c-.3-.15-1.78-.88-2.05-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.17.2-.35.22-.65.07-.3-.15-1.27-.47-2.42-1.49-.9-.8-1.51-1.79-1.69-2.09-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.53.15-.17.2-.3.3-.5.1-.2.05-.38-.03-.53-.07-.15-.68-1.63-.93-2.23-.24-.58-.49-.5-.68-.51h-.58c-.2 0-.53.08-.8.38-.27.3-1.05 1.03-1.05 2.5s1.08 2.9 1.23 3.1c.15.2 2.12 3.24 5.13 4.54.72.31 1.28.5 1.72.63.72.23 1.38.2 1.9.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.17-1.43-.07-.12-.27-.2-.57-.35Z" fill="currentColor"/></svg><span>Join for guidance</span><span class="whatsapp-arrow">↗</span></a>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
