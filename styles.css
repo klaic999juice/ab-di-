@@ -41,7 +41,7 @@ h1 em, h2 em { color: #709b3d; font: 600 1em var(--sans); letter-spacing: -.075e
 .proof-avatars { display: flex; }
 .proof-avatars i { width: 23px; height: 23px; display: grid; place-items: center; margin-right: -6px; border: 2px solid #e9eee1; border-radius: 50%; background: #a97a55; color: white; font: normal 8px var(--sans); }
 .proof-avatars i:nth-child(2) { background: #43574c; }.proof-avatars i:nth-child(3) { background: #d29158; }
-.hero-image { position: relative; min-height: 610px; background-color: #26392d; background-image: linear-gradient(90deg, rgba(20,32,23,.06), transparent 30%), url('https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg,w_1400,c_limit/cloudinary-tools-uploads/ci2jlmhc2b5ur6sm5vwt'), url('./workout-art.svg'); background-position: center, center 40%, center; background-size: cover; }
+.hero-image { position: relative; min-height: 610px; background-color: #26392d; background-image: linear-gradient(90deg, rgba(20,32,23,.06), transparent 30%), url('https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg,w_1400,c_limit/cloudinary-tools-uploads/uujzgpu3v1gknnuruyrt'), url('./workout-art.svg'); background-position: center, center 40%, center; background-size: cover; }
 .hero-image::after { position: absolute; inset: 45% 0 0; content: ''; background: linear-gradient(transparent, rgba(17,26,19,.4)); }
 .image-caption { position: absolute; z-index: 1; left: 26px; bottom: 24px; display: flex; gap: 10px; align-items: center; color: white; font-size: 9px; letter-spacing: .16em; }
 .caption-line { width: 27px; height: 1px; background: var(--green); }
@@ -98,7 +98,7 @@ h1 em, h2 em { color: #709b3d; font: 600 1em var(--sans); letter-spacing: -.075e
 .account-dialog { position: relative; width: min(760px, calc(100% - 32px)); max-width: 760px; max-height: min(90vh, 760px); padding: 0; display: grid; grid-template-columns: .9fr 1.1fr; overflow: auto; border: 0; border-radius: 8px; background: var(--paper); color: var(--ink); box-shadow: 0 24px 80px rgba(23,37,28,.24); }
 .account-dialog::backdrop { background: rgba(23,37,28,.58); backdrop-filter: blur(4px); }
 .account-dialog h2 { font-size: 38px; line-height: 1; }
-.signup-visual { min-height: 500px; background-color: #26392d; background-image: linear-gradient(0deg, rgba(23,37,28,.25), transparent 60%), url('https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg,w_900,c_limit/cloudinary-tools-uploads/ci2jlmhc2b5ur6sm5vwt'), url('./workout-art.svg'); background-position: center, center, center; background-size: cover; }
+.signup-visual { min-height: 500px; background-color: #26392d; background-image: linear-gradient(0deg, rgba(23,37,28,.25), transparent 60%), url('https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg,w_900,c_limit/cloudinary-tools-uploads/uujzgpu3v1gknnuruyrt'), url('./workout-art.svg'); background-position: center, center, center; background-size: cover; }
 .signup-content { align-self: center; padding: 44px 38px; }
 .signup-content .eyebrow { color: #779648; }
 .dialog-close { position: absolute; z-index: 1; right: 14px; top: 10px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(247,246,241,.92); color: #29372a; cursor: pointer; font-size: 24px; }
