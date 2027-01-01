@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Home workout</title>
+  <desc id="desc">Illustration of a Ghanaian athlete doing a push-up at home.</desc>
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#455b47"/>
+      <stop offset="1" stop-color="#19291f"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9b5b39"/>
+      <stop offset="1" stop-color="#633a2b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#wall)"/>
+  <circle cx="780" cy="210" r="152" fill="#b7ee65" opacity=".92"/>
+  <path d="M0 620 285 402l130 101 182-195 403 321v371H0Z" fill="#354a39" opacity=".75"/>
+  <path d="M0 760h1000v240H0z" fill="#17251c"/>
+  <path d="M0 810c221-31 468-29 1000 0" fill="none" stroke="#718269" stroke-width="4" opacity=".45"/>
+  <path d="M105 810h790" stroke="#b7ee65" stroke-width="8" stroke-linecap="round"/>
+  <path d="M210 697c47-29 91-50 144-62l182-45c39-10 73 4 106 26l88 61-30 61-119-43-91 51-171 18-118 6Z" fill="#b7ee65" opacity=".22"/>
+  <path d="M293 472c30-36 87-48 137-33l130 41c45 14 92 14 139 5l52-10 18 57-93 37c-40 16-84 19-127 8l-158-39-52 90-59-22 33-101c8-25 16-27 30-33Z" fill="url(#skin)"/>
+  <path d="M536 520c53 18 107 17 161 4l65-16 84 54 74 100-50 39-100-83-70-21-115 30c-36 9-74 5-107-11l-80-38 27-66Z" fill="#283a2e"/>
+  <path d="m786 562 75 13 93 86-25 33-103-56-67-18Z" fill="#283a2e"/>
+  <path d="m281 480 63-31 42 23 62 81-34 34-66-43-44 97-58-25 37-99Z" fill="url(#skin)"/>
+  <path d="m350 519 59 34 29 69-42 19-44-49-33 53-48-28 43-82Z" fill="url(#skin)"/>
+  <path d="m287 628-30 74 31 16 53-76Z" fill="#d58c59"/>
+  <path d="m397 622-30 72 31 18 55-70Z" fill="#d58c59"/>
+  <path d="M212 457c1-48 40-84 89-79 42 4 68 36 66 77-2 34-22 65-57 71-45 8-97-23-98-69Z" fill="url(#skin)"/>
+  <path d="M213 451c-7-39 18-78 54-91 31-12 70-2 89 26l9 23c-24-9-44-12-66-4-24 8-44 27-86 46Z" fill="#18251d"/>
+  <path d="M239 470c12 5 24 5 37 0" fill="none" stroke="#422b22" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="249" cy="449" r="5" fill="#1c1c18"/>
+  <path d="m420 487 9 23M457 495l9 23M492 505l8 22M526 515l8 21" stroke="#e9b27b" stroke-width="5" stroke-linecap="round" opacity=".48"/>
+  <path d="M891 658c40 3 65 23 67 49 1 11-9 18-23 13l-48-17-41 7c-15 2-23-9-14-20 15-19 33-30 59-32Z" fill="#d58c59"/>
+  <text x="64" y="106" fill="#f3f5e9" font-family="Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="6">MOVE WITH HEART</text>
+  <text x="66" y="145" fill="#b7ee65" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="5">ABƆDIƐ · GHANA</text>
+</svg>

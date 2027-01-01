@@ -22,6 +22,26 @@ const plans = {
 const workoutContent = document.querySelector('#workout-content');
 const levelButtons = [...document.querySelectorAll('.level-option')];
 const progressCount = document.querySelector('#progress-count');
+const accountButton = document.querySelector('#account-button');
+const accountLabel = document.querySelector('#account-label');
+const accountIcon = document.querySelector('.account-icon');
+const accountDialog = document.querySelector('#account-dialog');
+const accountForm = document.querySelector('#account-form');
+const signOutButton = document.querySelector('#sign-out-button');
+
+function getProfile() {
+  try {
+    return JSON.parse(localStorage.getItem('abodie-profile')) || null;
+  } catch {
+    return null;
+  }
+}
+
+function getSessionCount() {
+  const profile = getProfile();
+  const key = profile ? `abodie-sessions:${profile.email}` : 'abodie-sessions';
+  return Number(localStorage.getItem(key) || 0);
+}
 
 function renderPlan(level) {
   const plan = plans[level];
@@ -36,16 +56,65 @@ function renderPlan(level) {
     <ol class="exercise-list">${plan.exercises.map(([exercise, reps], index) => `<li><span>0${index + 1}</span>${exercise}<strong>${reps}</strong></li>`).join('')}</ol>
   `;
   workoutContent.querySelector('.complete-button').addEventListener('click', () => {
-    const sessions = Number(localStorage.getItem('abodie-sessions') || 0) + 1;
-    localStorage.setItem('abodie-sessions', String(sessions));
+    const profile = getProfile();
+    const key = profile ? `abodie-sessions:${profile.email}` : 'abodie-sessions';
+    localStorage.setItem(key, String(getSessionCount() + 1));
     updateProgress();
   });
 }
 
 function updateProgress() {
-  const sessions = Number(localStorage.getItem('abodie-sessions') || 0);
+  const sessions = getSessionCount();
   progressCount.textContent = `${sessions} ${sessions === 1 ? 'session' : 'sessions'} done`;
 }
+
+function updateAccount() {
+  const profile = getProfile();
+  if (profile) {
+    accountLabel.textContent = profile.name.split(' ')[0];
+    accountIcon.textContent = profile.name.charAt(0).toUpperCase();
+    document.querySelector('#account-title').textContent = 'Your profile';
+    document.querySelector('#account-intro').textContent = 'Update the details associated with your workout progress on this device.';
+    document.querySelector('#submit-label').textContent = 'Save changes';
+  } else {
+    accountLabel.textContent = 'Sign up';
+    accountIcon.textContent = 'A';
+    document.querySelector('#account-title').textContent = 'Create your profile';
+    document.querySelector('#account-intro').textContent = 'Sign up to keep your workout progress together on this device.';
+    document.querySelector('#submit-label').textContent = 'Create profile';
+  }
+  signOutButton.hidden = !profile;
+  document.querySelector('#profile-name').value = profile?.name || '';
+  document.querySelector('#profile-email').value = profile?.email || '';
+  updateProgress();
+}
+
+accountButton.addEventListener('click', () => {
+  updateAccount();
+  if (typeof accountDialog.showModal === 'function') accountDialog.showModal();
+  else accountDialog.setAttribute('open', '');
+});
+document.querySelector('#dialog-close').addEventListener('click', () => accountDialog.close());
+accountDialog.addEventListener('click', (event) => {
+  if (event.target === accountDialog) accountDialog.close();
+});
+accountForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const data = new FormData(accountForm);
+  const profile = {
+    name: String(data.get('name')).trim(),
+    email: String(data.get('email')).trim().toLowerCase()
+  };
+  if (!profile.name || !profile.email) return;
+  localStorage.setItem('abodie-profile', JSON.stringify(profile));
+  updateAccount();
+  accountDialog.close();
+});
+signOutButton.addEventListener('click', () => {
+  localStorage.removeItem('abodie-profile');
+  updateAccount();
+  accountDialog.close();
+});
 
 levelButtons.forEach((button) => {
   button.addEventListener('click', () => {
@@ -60,7 +129,7 @@ levelButtons.forEach((button) => {
 
 document.querySelector('#year').textContent = new Date().getFullYear();
 renderPlan('beginner');
-updateProgress();
+updateAccount();
 
 let installPrompt;
 const installButton = document.querySelector('#install-button');

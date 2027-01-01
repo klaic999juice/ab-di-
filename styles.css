@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-
 :root {
   color-scheme: light;
   --ink: #17251c;
@@ -7,8 +5,8 @@
   --paper: #f7f6f1;
   --green: #b7ee65;
   --line: #dedfd8;
-  --serif: Georgia, 'Times New Roman', serif;
-  font-family: 'DM Sans', sans-serif;
+  --sans: 'Avenir Next', 'Segoe UI', Arial, sans-serif;
+  font-family: var(--sans);
   scroll-behavior: smooth;
 }
 
@@ -17,33 +15,36 @@ body { margin: 0; color: var(--ink); background: var(--paper); }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 .topbar { height: 76px; padding: 0 7.3%; display: flex; align-items: center; justify-content: space-between; background: var(--paper); }
-.brand { display: inline-flex; gap: 9px; align-items: center; font: 800 17px 'Manrope', sans-serif; letter-spacing: .12em; }
-.brand-mark { width: 27px; height: 27px; display: grid; place-items: center; background: var(--green); border-radius: 50%; font: 800 14px 'Manrope', sans-serif; letter-spacing: 0; }
+.brand { display: inline-flex; gap: 9px; align-items: center; font: 800 17px var(--sans); letter-spacing: .12em; }
+.brand-mark { width: 27px; height: 27px; display: grid; place-items: center; background: var(--green); border-radius: 50%; font: 800 14px var(--sans); letter-spacing: 0; }
 .brand-dot { color: #83b83f; margin-left: -9px; }
 .nav-links { display: flex; gap: 38px; color: #535b54; font-size: 13px; }
 .nav-links a:hover { color: #638f32; }
 .install-button { background: var(--ink); color: white; border: 0; border-radius: 30px; padding: 11px 17px; font-size: 12px; cursor: pointer; }
 .install-button[hidden] { display: none; }
+.header-actions { display: flex; align-items: center; gap: 8px; }
+.account-button { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 5px 12px 5px 6px; border: 1px solid var(--line); border-radius: 30px; background: transparent; color: var(--ink); cursor: pointer; font-size: 11px; font-weight: 700; }
+.account-icon { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: #dde9cf; color: #4d652f; font-size: 10px; }
 .hero { position: relative; min-height: 610px; margin: 0 3.2%; display: grid; grid-template-columns: 49% 51%; background: #e9eee1; overflow: hidden; }
 .hero-copy { z-index: 1; align-self: center; padding: 52px 7vw 73px; }
 .eyebrow { margin: 0 0 20px; font-size: 10px; font-weight: 700; letter-spacing: .17em; }
 .live-dot { display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #77aa3d; vertical-align: 1px; }
-h1, h2 { margin: 0; font: 600 clamp(48px, 6vw, 81px)/.99 'Manrope', sans-serif; letter-spacing: -.075em; }
-h1 em, h2 em { color: #709b3d; font: italic 500 1em var(--serif); letter-spacing: -.065em; }
+h1, h2 { margin: 0; font: 600 clamp(48px, 6vw, 81px)/.99 var(--sans); letter-spacing: -.075em; }
+h1 em, h2 em { color: #709b3d; font: 600 1em var(--sans); letter-spacing: -.075em; }
 .hero-intro { max-width: 370px; margin: 25px 0 28px; color: #59645a; font-size: 15px; line-height: 1.7; }
 .primary-button { display: inline-flex; gap: 27px; align-items: center; padding: 15px 20px; border-radius: 3px; background: var(--ink); color: #fff; font-size: 12px; font-weight: 600; transition: background .2s, transform .2s; }
 .primary-button:hover { background: #36502f; transform: translateY(-2px); }
 .primary-button span { font-size: 16px; }
 .hero-proof { display: flex; gap: 12px; align-items: center; margin-top: 40px; color: #657064; font-size: 10px; }
 .proof-avatars { display: flex; }
-.proof-avatars i { width: 23px; height: 23px; display: grid; place-items: center; margin-right: -6px; border: 2px solid #e9eee1; border-radius: 50%; background: #a97a55; color: white; font: normal 8px 'DM Sans', sans-serif; }
+.proof-avatars i { width: 23px; height: 23px; display: grid; place-items: center; margin-right: -6px; border: 2px solid #e9eee1; border-radius: 50%; background: #a97a55; color: white; font: normal 8px var(--sans); }
 .proof-avatars i:nth-child(2) { background: #43574c; }.proof-avatars i:nth-child(3) { background: #d29158; }
-.hero-image { position: relative; min-height: 610px; background: linear-gradient(90deg, rgba(20,32,23,.06), transparent 30%), url('https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1400&q=85') center 38%/cover, #66715f; }
+.hero-image { position: relative; min-height: 610px; background: linear-gradient(90deg, rgba(20,32,23,.06), transparent 30%), url('./workout-art.svg') center 44%/cover, #66715f; }
 .hero-image::after { position: absolute; inset: 45% 0 0; content: ''; background: linear-gradient(transparent, rgba(17,26,19,.4)); }
 .image-caption { position: absolute; z-index: 1; left: 26px; bottom: 24px; display: flex; gap: 10px; align-items: center; color: white; font-size: 9px; letter-spacing: .16em; }
 .caption-line { width: 27px; height: 1px; background: var(--green); }
 .hero-stamp { position: absolute; z-index: 1; right: 7%; top: 9%; width: 116px; height: 116px; padding: 18px; display: flex; flex-direction: column; justify-content: center; border-radius: 50%; background: var(--green); transform: rotate(9deg); }
-.hero-stamp span { font-size: 8px; letter-spacing: .16em; }.hero-stamp strong { margin: 4px 0; font: 800 19px/.94 'Manrope', sans-serif; letter-spacing: -.05em; }.hero-stamp small { font-size: 7px; letter-spacing: .1em; }
+.hero-stamp span { font-size: 8px; letter-spacing: .16em; }.hero-stamp strong { margin: 4px 0; font: 800 19px/.94 var(--sans); letter-spacing: -.05em; }.hero-stamp small { font-size: 7px; letter-spacing: .1em; }
 .hero-bottom { position: absolute; bottom: 0; left: 0; width: 49%; padding: 0 7vw 20px; display: flex; justify-content: space-between; color: #778173; font-size: 8px; letter-spacing: .12em; }
 .section { padding: 104px 10.5%; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; margin-bottom: 44px; }
@@ -59,7 +60,7 @@ h1 em, h2 em { color: #709b3d; font: italic 500 1em var(--serif); letter-spacing
 .workout-content { min-height: 225px; padding: 29px 0 25px; display: grid; grid-template-columns: 1fr 1fr; gap: 35px; border-bottom: 1px solid var(--line); }
 .workout-summary { padding: 0 28px 0 0; border-right: 1px solid var(--line); }
 .workout-summary .tag { color: #769746; font-size: 9px; font-weight: 700; letter-spacing: .16em; }
-.workout-summary h3 { margin: 10px 0; font: 600 26px 'Manrope', sans-serif; letter-spacing: -.06em; }
+.workout-summary h3 { margin: 10px 0; font: 600 26px var(--sans); letter-spacing: -.06em; }
 .workout-summary p { max-width: 350px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
 .workout-meta { display: flex; gap: 24px; margin-top: 22px; color: #727a71; font-size: 10px; }
 .complete-button { margin-top: 18px; padding: 9px 12px; border: 1px solid #ccd4c3; border-radius: 2px; background: transparent; color: #435b32; cursor: pointer; font-size: 10px; font-weight: 600; }
@@ -82,7 +83,7 @@ h1 em, h2 em { color: #709b3d; font: italic 500 1em var(--serif); letter-spacing
 .nutrition-lede { max-width: 390px; margin: 18px 0 25px; color: #687167; font-size: 13px; line-height: 1.7; }
 .food-list article { display: flex; gap: 18px; padding: 15px 0; border-top: 1px solid #d8ded0; }
 .food-number { padding-top: 2px; color: #7a9e4c; font-size: 10px; }
-.food-list h3 { margin: 0 0 5px; font: 700 13px 'Manrope', sans-serif; }
+.food-list h3 { margin: 0 0 5px; font: 700 13px var(--sans); }
 .food-list p { margin: 0; color: #6d756c; font-size: 11px; line-height: 1.6; }
 .food-tip { margin: 15px 0 0; padding: 14px; background: #dfe8d3; color: #5f6b59; font-size: 10px; line-height: 1.65; }
 .food-tip span { display: block; margin-bottom: 4px; color: #6a8c42; font-size: 8px; font-weight: 700; letter-spacing: .14em; }
@@ -91,17 +92,33 @@ h1 em, h2 em { color: #709b3d; font: italic 500 1em var(--serif); letter-spacing
 .closing-section .eyebrow { color: var(--green); }
 .closing-section h2 em { color: var(--green); }
 .closing-section .primary-button { margin-top: 27px; background: var(--green); color: var(--ink); }
-.closing-mark { position: absolute; right: 9%; top: -110px; color: rgba(183,238,101,.07); font: 800 490px/.9 'Manrope', sans-serif; }
+.closing-mark { position: absolute; right: 9%; top: -110px; color: rgba(183,238,101,.07); font: 800 490px/.9 var(--sans); }
+.account-dialog { position: relative; width: min(760px, calc(100% - 32px)); max-width: 760px; max-height: min(90vh, 760px); padding: 0; display: grid; grid-template-columns: .9fr 1.1fr; overflow: auto; border: 0; border-radius: 8px; background: var(--paper); color: var(--ink); box-shadow: 0 24px 80px rgba(23,37,28,.24); }
+.account-dialog::backdrop { background: rgba(23,37,28,.58); backdrop-filter: blur(4px); }
+.account-dialog h2 { font-size: 38px; line-height: 1; }
+.signup-visual { min-height: 500px; background: linear-gradient(0deg, rgba(23,37,28,.18), transparent 60%), url('./workout-art.svg') center/cover; }
+.signup-content { align-self: center; padding: 44px 38px; }
+.signup-content .eyebrow { color: #779648; }
+.dialog-close { position: absolute; z-index: 1; right: 14px; top: 10px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(247,246,241,.92); color: #29372a; cursor: pointer; font-size: 24px; }
+.dialog-intro { margin: 15px 0 24px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.account-dialog form { display: grid; }
+.account-dialog label { margin: 12px 0 7px; font-size: 11px; font-weight: 700; }
+.account-dialog input { height: 46px; border: 1px solid var(--line); border-radius: 3px; padding: 0 12px; background: white; color: var(--ink); font: 13px var(--sans); outline: none; }
+.account-dialog input:focus { border-color: #87a95e; box-shadow: 0 0 0 3px rgba(183,238,101,.25); }
+.dialog-submit { justify-content: space-between; margin-top: 18px; border: 0; cursor: pointer; }
+.sign-out-button { width: 100%; margin-top: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 3px; background: white; color: var(--ink); cursor: pointer; font-size: 12px; }
+.dialog-note { margin: 16px 0 0; color: #858c84; font-size: 9px; line-height: 1.5; }
 footer { min-height: 78px; padding: 18px 7.3%; display: flex; align-items: center; justify-content: space-between; color: #788078; font-size: 10px; }
 .footer-brand { color: var(--ink); font-size: 13px; }.footer-brand .brand-mark { width: 23px; height: 23px; font-size: 11px; }
 
 @media (max-width: 760px) {
-  .topbar { height: 65px; padding: 0 6%; }.nav-links { gap: 16px; font-size: 11px; }.nav-links a:last-child { display: none; }
+  .topbar { height: 65px; padding: 0 6%; }  .nav-links { gap: 16px; font-size: 11px; }.nav-links a:last-child { display: none; }
   .hero { margin: 0; grid-template-columns: 1fr; }.hero-copy { padding: 66px 8% 40px; }.hero-image { min-height: 340px; }.hero-bottom { width: 100%; padding: 0 8% 17px; }.hero-stamp { width: 95px; height: 95px; }.hero-stamp strong { font-size: 16px; }
   .section { padding: 75px 7%; }.section-heading { display: block; margin-bottom: 30px; }.section-heading > p { margin-top: 14px; }.level-option { padding: 15px 8px; font-size: 11px; }.level-option span:first-child { display: block; margin: 0 0 8px; }.level-arrow { font-size: 12px; }
   .workout-content { grid-template-columns: 1fr; gap: 18px; }.workout-summary { padding: 0 0 19px; border-right: 0; border-bottom: 1px solid var(--line); }.workout-meta { margin-top: 14px; }.progress-note { align-items: flex-start; }.progress-count { align-self: center; }
   .nutrition-section { grid-template-columns: 1fr; }.nutrition-photo { min-height: 310px; }.nutrition-copy { padding: 60px 8%; }
   .closing-section { padding: 75px 8%; }.closing-mark { right: -24%; top: 12px; font-size: 320px; }footer { gap: 12px; padding: 20px 6%; flex-wrap: wrap; }footer > span:nth-child(2) { order: 3; width: 100%; }
+  .account-dialog { grid-template-columns: 1fr; }.signup-visual { min-height: 190px; }.signup-content { padding: 30px 26px; }.account-dialog h2 { font-size: 34px; }
 }
 @media (max-width: 420px) { .nav-links { gap: 11px; }.nav-links a { font-size: 10px; }.brand { font-size: 14px; gap: 6px; }.brand-dot { margin-left: -6px; }.install-button { padding: 9px 11px; font-size: 10px; }.progress-count { font-size: 9px; }.level-option { font-size: 10px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
