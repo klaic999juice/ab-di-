@@ -10,7 +10,7 @@ Serve this directory over HTTP (service workers do not work from `file://`):
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000`. The app can be installed from supported browsers and its core pages are cached for offline use. The workout photo is cached after it loads once. A hosted deployment must use HTTPS for PWA installation and service workers.
+Open `http://localhost:8000`. The app can be installed from supported browsers and its core pages are cached for offline use. Cloudinary workout and nutrition photos are cached after they load once. A hosted deployment must use HTTPS for PWA installation and service workers.
 
 ## Sign up and progress
 
