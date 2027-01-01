@@ -9,7 +9,7 @@
   "theme_color": "#17251c",
   "icons": [
     {
-      "src": "https://images.unsplash.com/photo-1599058917212-d750089bc07b?auto=format&fit=crop&w=512&h=512&q=90",
+      "src": "https://res.cloudinary.com/dtz0urit6/image/upload/q_auto:best,f_jpg,c_fill,w_512,h_512/cloudinary-tools-uploads/ci2jlmhc2b5ur6sm5vwt",
       "sizes": "512x512",
       "type": "image/jpeg",
       "purpose": "any"

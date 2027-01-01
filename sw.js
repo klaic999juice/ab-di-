@@ -1,4 +1,4 @@
-const CACHE_NAME = 'abodie-shell-v7';
+const CACHE_NAME = 'abodie-shell-v8';
 const APP_SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './workout-art.svg'];
 
 self.addEventListener('install', (event) => {
@@ -17,7 +17,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const requestUrl = new URL(event.request.url);
   if (requestUrl.origin !== self.location.origin) {
-    if (requestUrl.hostname !== 'images.unsplash.com' || event.request.destination !== 'image') return;
+    if (!['images.unsplash.com', 'res.cloudinary.com'].includes(requestUrl.hostname) || event.request.destination !== 'image') return;
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       const cached = await cache.match(event.request);
