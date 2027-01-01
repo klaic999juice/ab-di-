@@ -1,36 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-labelledby="title desc">
-  <title id="title">Home workout</title>
-  <desc id="desc">Illustration of a Ghanaian athlete doing a push-up at home.</desc>
+  <title id="title">Athlete doing push-ups at home</title>
+  <desc id="desc">A Ghanaian man in a straight push-up position on a workout mat.</desc>
   <defs>
-    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#455b47"/>
-      <stop offset="1" stop-color="#19291f"/>
+    <linearGradient id="room" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#657664"/>
+      <stop offset="1" stop-color="#25372c"/>
     </linearGradient>
     <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#9b5b39"/>
-      <stop offset="1" stop-color="#633a2b"/>
+      <stop offset="0" stop-color="#bd8059"/>
+      <stop offset="1" stop-color="#78472f"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef0e7"/>
+      <stop offset="1" stop-color="#b3c0a9"/>
     </linearGradient>
   </defs>
-  <rect width="1000" height="1000" fill="url(#wall)"/>
-  <circle cx="780" cy="210" r="152" fill="#b7ee65" opacity=".92"/>
-  <path d="M0 620 285 402l130 101 182-195 403 321v371H0Z" fill="#354a39" opacity=".75"/>
-  <path d="M0 760h1000v240H0z" fill="#17251c"/>
-  <path d="M0 810c221-31 468-29 1000 0" fill="none" stroke="#718269" stroke-width="4" opacity=".45"/>
-  <path d="M105 810h790" stroke="#b7ee65" stroke-width="8" stroke-linecap="round"/>
-  <path d="M210 697c47-29 91-50 144-62l182-45c39-10 73 4 106 26l88 61-30 61-119-43-91 51-171 18-118 6Z" fill="#b7ee65" opacity=".22"/>
-  <path d="M293 472c30-36 87-48 137-33l130 41c45 14 92 14 139 5l52-10 18 57-93 37c-40 16-84 19-127 8l-158-39-52 90-59-22 33-101c8-25 16-27 30-33Z" fill="url(#skin)"/>
-  <path d="M536 520c53 18 107 17 161 4l65-16 84 54 74 100-50 39-100-83-70-21-115 30c-36 9-74 5-107-11l-80-38 27-66Z" fill="#283a2e"/>
-  <path d="m786 562 75 13 93 86-25 33-103-56-67-18Z" fill="#283a2e"/>
-  <path d="m281 480 63-31 42 23 62 81-34 34-66-43-44 97-58-25 37-99Z" fill="url(#skin)"/>
-  <path d="m350 519 59 34 29 69-42 19-44-49-33 53-48-28 43-82Z" fill="url(#skin)"/>
-  <path d="m287 628-30 74 31 16 53-76Z" fill="#d58c59"/>
-  <path d="m397 622-30 72 31 18 55-70Z" fill="#d58c59"/>
-  <path d="M212 457c1-48 40-84 89-79 42 4 68 36 66 77-2 34-22 65-57 71-45 8-97-23-98-69Z" fill="url(#skin)"/>
-  <path d="M213 451c-7-39 18-78 54-91 31-12 70-2 89 26l9 23c-24-9-44-12-66-4-24 8-44 27-86 46Z" fill="#18251d"/>
-  <path d="M239 470c12 5 24 5 37 0" fill="none" stroke="#422b22" stroke-width="6" stroke-linecap="round"/>
-  <circle cx="249" cy="449" r="5" fill="#1c1c18"/>
-  <path d="m420 487 9 23M457 495l9 23M492 505l8 22M526 515l8 21" stroke="#e9b27b" stroke-width="5" stroke-linecap="round" opacity=".48"/>
-  <path d="M891 658c40 3 65 23 67 49 1 11-9 18-23 13l-48-17-41 7c-15 2-23-9-14-20 15-19 33-30 59-32Z" fill="#d58c59"/>
-  <text x="64" y="106" fill="#f3f5e9" font-family="Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="6">MOVE WITH HEART</text>
-  <text x="66" y="145" fill="#b7ee65" font-family="Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="5">ABƆDIƐ · GHANA</text>
+  <rect width="1000" height="1000" fill="url(#room)"/>
+  <rect x="72" y="72" width="300" height="250" rx="4" fill="#dbe7cf" opacity=".72"/>
+  <path d="M222 72v250M72 197h300" stroke="#718269" stroke-width="10"/>
+  <path d="M72 322 222 197l150 125Z" fill="#b7ee65" opacity=".16"/>
+  <path d="M0 574 252 424l152 123 194-189 402 299v343H0Z" fill="#354a3a" opacity=".54"/>
+  <rect y="704" width="1000" height="296" fill="#17251c"/>
+  <path d="M0 750c270-27 608-19 1000 10" fill="none" stroke="#657668" stroke-width="4" opacity=".6"/>
+  <ellipse cx="588" cy="698" rx="350" ry="32" fill="#0b130e" opacity=".4"/>
+  <rect x="76" y="694" width="852" height="50" rx="25" fill="#718951"/>
+  <path d="M104 707h797" stroke="#b7ee65" stroke-width="4" opacity=".85"/>
+  <path d="M641 447c54-10 102 0 148 29 40 25 78 59 123 96l62 54-41 37-107-48-102-59-99-27Z" fill="#222f26"/>
+  <path d="M689 478c54 15 104 48 158 90l94 72-37 34-105-50-89-54-76-31Z" fill="url(#skin)"/>
+  <path d="M823 603c35 11 67 26 97 48 14 10 18 23 10 32-8 9-21 7-36-2l-76-43-36-11Z" fill="#bd8059"/>
+  <path d="M322 412c31-34 74-46 118-33l146 43c51 15 97 17 143 5l48-13 18 56-82 45c-47 25-97 31-151 18l-151-35-70-7Z" fill="url(#shirt)"/>
+  <path d="M355 408c65 25 140 39 218 40 54 1 101-6 146-22" fill="none" stroke="#fff" stroke-width="7" opacity=".55"/>
+  <path d="M343 432c-31 6-55 28-68 58l-35 78 39 24 68-72 60-42Z" fill="url(#skin)"/>
+  <path d="M386 442c-28 12-47 37-55 68l-22 70c-6 19 1 34 16 37 15 2 25-9 31-26l31-67 54-40Z" fill="#a96b49"/>
+  <path d="M259 565c-16 17-28 36-29 53-1 12 7 19 19 15l34-13 38 14c13 4 21-7 12-18l-24-32c-14-19-35-29-50-19Z" fill="#bd8059"/>
+  <path d="M307 577c-14 17-23 36-23 53 0 12 8 18 20 13l32-15 37 12c12 4 20-7 12-18l-24-32c-14-20-39-25-54-13Z" fill="url(#skin)"/>
+  <path d="M333 431c-26 18-42 44-50 76l-24 68c-7 19 1 36 16 39 15 3 26-9 33-27l37-72c12-23 28-41 50-54Z" fill="#985b3e"/>
+  <path d="M360 440c-23 18-37 44-44 74l-17 63c-5 18 3 33 17 35 15 3 25-8 31-25l29-61c11-24 26-42 47-56Z" fill="url(#skin)"/>
+  <path d="M301 469c18 6 34 7 49 4M322 490c15 5 30 6 44 3" fill="none" stroke="#d4a080" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+  <path d="M257 430c-42-5-69-33-68-73 1-44 33-76 75-76 42 1 68 31 65 72-3 43-31 75-72 77Z" fill="url(#skin)"/>
+  <path d="M190 379c-4-46 20-82 58-94 36-11 73 8 86 42-25-7-46-2-63 14-20 17-41 33-81 38Z" fill="#202820"/>
+  <path d="M194 384c16 6 31 6 46-1" fill="none" stroke="#70422d" stroke-width="6" stroke-linecap="round"/>
+  <path d="m195 373 24 2-10 11Z" fill="#78472f"/>
+  <circle cx="216" cy="354" r="4" fill="#1d211c"/>
+  <path d="M204 408c12 4 23 3 34-2" fill="none" stroke="#603a2b" stroke-width="4" stroke-linecap="round"/>
 </svg>
