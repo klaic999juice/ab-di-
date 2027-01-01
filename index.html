@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#17251c">
+    <meta name="description" content="Build strength anywhere with bodyweight workouts and Ghana-inspired nutrition for every level.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Abɔdiɛ — Strength starts at home</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Abɔdiɛ home"><span class="brand-mark">A</span> Abɔdiɛ<span class="brand-dot">.</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#workouts">Workouts</a>
+        <a href="#nutrition">Nutrition</a>
+        <a href="#about">Our approach</a>
+      </nav>
+      <button class="install-button" id="install-button" hidden>Install app <span aria-hidden="true">↓</span></button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="live-dot"></span> YOUR HOME. YOUR GYM.</p>
+          <h1>Strength starts<br>where <em>you are.</em></h1>
+          <p class="hero-intro">No equipment. No excuses. Just you, a little space, and a plan that grows with you.</p>
+          <a class="primary-button" href="#workouts">Find your starting point <span aria-hidden="true">↗</span></a>
+          <div class="hero-proof"><span class="proof-avatars" aria-hidden="true"><i>K</i><i>A</i><i>Y</i></span><span>Made for real life in Ghana</span></div>
+        </div>
+        <div class="hero-image" role="img" aria-label="Athlete training with bodyweight exercises">
+          <div class="image-caption"><span class="caption-line"></span><span>BUILT FROM WITHIN</span></div>
+          <div class="hero-stamp"><span>MOVE</span><strong>WITH<br>HEART</strong><small>ABƆDIƐ · GH</small></div>
+        </div>
+        <div class="hero-bottom"><span>01 — MOVE WITH PURPOSE</span><span>ACCRA · EVERYWHERE</span></div>
+      </section>
+
+      <section class="section workout-section" id="workouts">
+        <div class="section-heading">
+          <div><p class="eyebrow">YOUR PLAN, YOUR PACE</p><h2>Start where you are.</h2></div>
+          <p>Every level gets a proper challenge.<br>Choose yours and let’s get to work.</p>
+        </div>
+        <div class="level-picker" role="group" aria-label="Choose your fitness level">
+          <button class="level-option active" data-level="beginner" aria-pressed="true"><span>01</span> Beginner <span class="level-arrow">↗</span></button>
+          <button class="level-option" data-level="intermediate" aria-pressed="false"><span>02</span> Intermediate <span class="level-arrow">↗</span></button>
+          <button class="level-option" data-level="advanced" aria-pressed="false"><span>03</span> Advanced <span class="level-arrow">↗</span></button>
+        </div>
+        <div class="workout-content" id="workout-content" aria-live="polite"></div>
+        <div class="progress-note"><span class="progress-icon">✳</span><p><strong>Progress, not perfection.</strong> Rest when you need to. Good form comes before more reps.</p><span class="progress-count" id="progress-count">0 sessions done</span></div>
+      </section>
+
+      <section class="nutrition-section" id="nutrition">
+        <div class="nutrition-photo" role="img" aria-label="Fresh Ghanaian ingredients and nourishing local food"></div>
+        <div class="nutrition-copy">
+          <p class="eyebrow">FUEL THAT FEELS LIKE HOME</p>
+          <h2>Strong bodies<br>eat <em>real food.</em></h2>
+          <p class="nutrition-lede">You don’t need expensive supplements. Build satisfying meals around familiar Ghanaian foods.</p>
+          <div class="food-list">
+            <article><span class="food-number">01</span><div><h3>Protein for repair</h3><p>Eggs, beans, kontomire, fish, chicken or groundnuts.</p></div></article>
+            <article><span class="food-number">02</span><div><h3>Energy for movement</h3><p>Boiled yam, plantain, rice, oats, kenkey or sweet potato.</p></div></article>
+            <article><span class="food-number">03</span><div><h3>Colour on your plate</h3><p>Garden eggs, okra, tomatoes, leafy greens and seasonal fruit.</p></div></article>
+          </div>
+          <p class="food-tip"><span>GOOD TO KNOW</span> Drink water through the day. A balanced meal after training is plenty—no special shake required.</p>
+          <p class="nutrition-disclaimer">General wellness ideas, not personalised medical advice. Choose portions and foods that suit your health, budget and needs.</p>
+        </div>
+      </section>
+
+      <section class="closing-section" id="about">
+        <p class="eyebrow">ONE REP AT A TIME</p>
+        <h2>Make room<br>for <em>your strength.</em></h2>
+        <a class="primary-button" href="#workouts">Get moving <span aria-hidden="true">↗</span></a>
+        <span class="closing-mark" aria-hidden="true">A</span>
+      </section>
+    </main>
+    <footer><a class="brand footer-brand" href="#"><span class="brand-mark">A</span> Abɔdiɛ<span class="brand-dot">.</span></a><span>Built with heart. Made to move anywhere.</span><span>© <span id="year"></span> Abɔdiɛ</span></footer>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
